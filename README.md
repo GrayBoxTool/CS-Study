@@ -88,8 +88,8 @@
 | 5회차 | 11/17 (화) 19:00 · 최묘석 집 | DS: Graph 기본 & DFS / BFS<br>NW: HTTP 1.1 vs 2.0 vs 3.0 | ✅ 완료 |
 | 6회차 | 11/20 (금) 19:00 · 최묘석 집 | DS: 최단 경로 알고리즘 / MST<br>NW: DNS 동작 원리 / 브라우저에 URL 입력 시 흐름 | ✅ 완료 |
 | - | 11/23 ~ 11/27 | 🛌 스터디 휴무 (11월 마지막 주) | - |
-| 7회차 | 12월 첫째 주 (날짜 미정) | DS: Trie<br>NW: Cookie vs Session vs Web Storage | 🔜 예정 |
-| 8회차 | 12월 첫째 주 (날짜 미정) | DS: B-Tree & B+Tree<br>NW: REST API / CORS / Load Balancing | 🔜 예정 |
+| 7회차 | 12/1 (화) 19:00 · 최묘석 집 | DS: Trie<br>NW: Cookie vs Session vs Web Storage | ✅ 완료 |
+| 8회차 | **12/4 (금) 19:00 · 최묘석 집** | DS: B-Tree & B+Tree (최나현, 권혜강, 윤형섭, 최승우)<br>NW: REST API / CORS / Load Balancing (김영웅, 최묘석, 조수연) | 🔜 예정 |
 
 ### ✅ 2회차 (11/6) 요약
 
@@ -532,29 +532,93 @@
 
 </details>
 
-### 🔜 7·8회차 준비 사항
+### ✅ 7회차 (12/1) 요약
 
-> 🛌 **11월 마지막 주(11/23 ~ 11/27)는 스터디 휴무입니다.**  
-> 📍 **7·8회차는 12월 첫째 주 예정** (날짜·장소·발표자는 확정되면 업데이트)
+<details>
+<summary>펼쳐서 보기</summary>
+
+**📂 발표 자료**
+
+| 파트 | 발표자 | 자료 |
+| :---: | :---: | :--- |
+| DS | 최묘석, 최승우, 조수연, 김영웅 | [Trie 자료구조 원리 및 문자열 탐색_최묘석.md](./DataStructure/Day7/Trie%20자료구조%20원리%20및%20문자열%20탐색_최묘석.md)<br>[Trie 자료구조 원리 및 문자열 탐색_최승우.pdf](./DataStructure/Day7/Trie%20자료구조%20원리%20및%20문자열%20탐색_최승우.pdf)<br>[Trie_자료구조_조수연.pdf](./DataStructure/Day7/Trie_자료구조_조수연.pdf)<br>[[김영웅] Trie/Trie.md](./DataStructure/Day8/%5B김영웅%5D%20Trie/Trie.md) (Day8 폴더에 올라가 있음) |
+| NW | 권혜강, 최나현, 윤형섭 | [Cookie_Session_WebStorage_권혜강.pdf](./Network/Day7/Cookie_Session_WebStorage_권혜강.pdf)<br>[Cookie_and_Session_나현.pdf](./Network/Day7/Cookie_and_Session_나현.pdf)<br>[Cookie_Session_WebStorage_형섭.pdf](./Network/Day7/Cookie_Session_WebStorage_형섭.pdf) |
+
+> 📝 회고 전문: [Network/Day7/7회차회고.md](./Network/Day7/7회차회고.md)
+
+---
+
+#### 🔤 DS: Trie
+
+**왜 알아야 하나**
+
+- 검색창에 `ca`만 쳐도 추천이 뜹니다. 단어 100만 개와 하나씩 비교하는 대신, `car`·`card`·`cat`이 공유하는 `ca`를 한 번만 저장하는 게 트라이입니다.
+
+**구조와 연산**
+
+- 노드 하나 = 글자 하나, 루트에서의 경로 = 접두사. 노드에는 `children`(다음 글자로 가는 길)과 `is_end`(여기서 끝나는 단어가 있나) 두 가지만 담깁니다.
+- **"경로가 있나?"와 "단어로 끝나나?"는 다른 질문**입니다. `car`만 넣으면 `search('ca')`는 False, `starts_with('ca')`는 True.
+- 삽입·검색·접두사 확인 모두 **O(L)** (자식을 상수 시간에 찾는다는 전제). 자동완성은 접두사 노드까지 간 뒤 그 아래를 DFS로 훑습니다.
+
+| 방법 | 단어 하나 찾기 | 접두사로 시작하는 단어 찾기 |
+| :---: | :---: | :---: |
+| 정렬 후 이진 탐색 | O(L·log N) | O(L·log N + 결과 수) |
+| 해시 테이블 (4회차) | 평균 O(L) | 지원 안 함 |
+| 트라이 | O(L) | O(L + 접두사 아래 노드 수) |
+
+- **단점**: 노드마다 `children`을 들고 있어 메모리를 많이 씁니다. 딕셔너리 자식, 자식이 하나뿐인 노드를 합치는 **압축 트라이(Radix Tree)**로 줄입니다.
+- 기본 트라이는 접두사 전용이라, 문자열 중간부터의 검색은 suffix trie/array가 필요합니다.
+- **활용**: 자동완성·사전, IP 라우팅의 최장 접두사 일치(LPM), 금칙어 필터(아호-코라식), 백준 5052 전화번호 목록(접두사 충돌: 삽입 중 끝 표시를 만나거나, 삽입 끝 위치에 자식이 있으면).
+
+> 💡 정확한 일치만 필요하면 해시 테이블로 충분합니다. 트라이의 강점은 "무조건 더 빠르다"가 아니라 **같은 시작 부분을 공유하고 그걸 기준으로 후보를 찾기 좋다**는 점입니다.
+
+---
+
+#### 🍪 NW: Cookie vs Session vs Web Storage
+
+**핵심 두 질문: 어디에 두나? 자동으로 보내나?**
+
+| 구분 | Cookie | Session | localStorage | sessionStorage |
+| :---: | :---: | :---: | :---: | :---: |
+| 저장 위치 | 브라우저 | 서버 (ID만 쿠키로) | 브라우저 | 브라우저 |
+| 수명 | Max-Age / 브라우저 종료 | 서버가 정함 | 직접 지울 때까지 | 탭 닫을 때까지 |
+| 용량 | 약 4KB | 서버 저장소만큼 | Origin당 약 5MB | Origin당 약 5MB |
+| 자동 전송 | O | ID만 O | X | X |
+| 주요 위협 | CSRF, XSS(HttpOnly 없을 때) | 세션 ID 탈취 | XSS | XSS |
+
+- **쿠키 속성**: HttpOnly(JS 읽기 차단 → XSS), Secure(HTTPS만 → 도청), SameSite(Strict / Lax / None, 기본값 Lax → CSRF). HttpOnly는 **읽기**를 막을 뿐 전송은 막지 않습니다.
+- **세션은 쿠키의 대체가 아니라** 쿠키로 ID를 나르는 방식입니다. `user_id=7`을 쿠키에 그대로 두면 사용자가 고칠 수 있어서, 진짜 정보는 서버에 둡니다.
+- **서버가 여러 대면** 장부가 달라 로그인이 풀립니다 → Sticky Session / Session Clustering / Redis 같은 외부 저장소(표준). 8회차 로드밸런서로 이어집니다.
+- 쿠키만 지우면 **로그인은 풀리고 다크모드(localStorage)는 남습니다**. `Path=/login`으로 발급한 쿠키는 `/mypage` 요청에 붙지 않습니다.
+- **JWT**: 서명된 토큰이라 서버 확장이 쉽지만 Payload는 암호화가 아닙니다. 흔한 조합은 Access Token은 JS 메모리, Refresh Token은 HttpOnly·Secure·SameSite 쿠키.
+- **XSS**는 내 사이트에서 남의 스크립트 실행(→ HttpOnly·이스케이프·CSP), **CSRF**는 남의 사이트가 내 이름으로 요청(→ SameSite·CSRF 토큰, Django `{% csrf_token %}`).
+
+> 💡 완벽한 저장 위치는 없습니다. localStorage는 XSS에, 쿠키는 CSRF에 대비해야 합니다.
+
+</details>
+
+### 🔜 8회차 준비 사항
+
+> 📍 **8회차: 12/4 (금) 19:00 · 최묘석 집**
 
 | 구분 | 대상 | 할 일 | 마감 |
 | :---: | :---: | :--- | :---: |
-| **일정 확정** | 전원 | 12월 첫째 주 중 7·8회차 날짜·장소 정하기 | 휴무 주간 중 |
-| **7회차 발표** | 미정 | **Trie / Cookie vs Session vs Web Storage** 정리 후 `DataStructure/Day7/`, `Network/Day7/` 폴더에 PR | 모임 시작 전 |
-| **8회차 발표** | 미정 | **B-Tree & B+Tree / REST API · CORS · Load Balancing** 정리 후 `DataStructure/Day8/`, `Network/Day8/` 폴더에 PR | 모임 시작 전 |
-| **이슈란 작성** | 전원 | 질문 답변 채우기. 아래 [이슈란 작성 안내](#-이슈란-작성-안내) 참고 | 7회차 시작 전 |
+| **DS 발표** | 최나현, 권혜강, 윤형섭, 최승우 | **B-Tree & B+Tree** 정리 후 `DataStructure/Day8/` 폴더에 PR | 12/4 모임 시작 전 |
+| **NW 발표** | 김영웅, 최묘석, 조수연 | **REST API / CORS / Load Balancing** 정리 후 `Network/Day8/` 폴더에 PR | 12/4 모임 시작 전 |
+| **이슈란 작성** | 전원 | 질문 답변 채우기. 아래 [이슈란 작성 안내](#-이슈란-작성-안내) 참고 | 8회차 시작 전 |
+| **9회차 이후 논의** | 전원 | DS 트랙이 8회차로 끝나니 [OS](./OperatingSystem/)·[AI](./AI/) 트랙 진행 방식 의견 생각해 오기 | 8회차 회고 때 |
 
 > 🗒️ 질문 Issue 템플릿: [Topics/expected-questions-issue-template.md](./Topics/expected-questions-issue-template.md)  
 > 🗒️ 전체 스케줄과 역할 상세: [Topics/README.md](./Topics/README.md)
 
-#### 📖 7·8회차 토픽 미리보기
+#### 📖 8회차 토픽 미리보기
 
-| 회차 | 파트 | 주제 | 생각해볼 질문 |
-| :---: | :---: | :--- | :--- |
-| 7회차 | DS | Trie | 해시 테이블 대신 Trie를 쓰는 이유는? 메모리 단점은 어떻게 줄일까? |
-| 7회차 | NW | Cookie vs Session vs Web Storage | HTTP는 무상태인데 로그인은 어떻게 유지될까? JWT를 LocalStorage에 두면 무엇이 위험할까? |
-| 8회차 | DS | B-Tree & B+Tree | DB 인덱스는 왜 Red-Black 트리가 아니라 B+Tree를 쓸까? (3회차와 연결) |
-| 8회차 | NW | REST API / CORS / Load Balancing | CORS는 서버와 브라우저 중 누가 막을까? L4와 L7 로드밸런서의 차이는? |
+| 파트 | 주제 | 생각해볼 질문 |
+| :---: | :--- | :--- |
+| DS | B-Tree & B+Tree | DB 인덱스는 왜 Red-Black 트리가 아니라 B+Tree를 쓸까? (3회차와 연결) |
+| NW | REST API | 자원·행위·표현을 나눈다는 건 무슨 뜻일까? `GET /users/1/delete`는 왜 어색할까? |
+| NW | CORS | CORS 에러는 서버와 브라우저 중 누가 막을까? 다른 출처 요청에 쿠키를 실으려면? (7회차와 연결) |
+| NW | Load Balancing | L4와 L7 로드밸런서의 차이는? 세션 방식 서비스에 붙이면 무엇을 신경 써야 할까? (7회차와 연결) |
 
 ### 📝 이슈란 작성 안내
 
@@ -613,6 +677,10 @@ CS-Study/
 │   ├── README.md                     # 네트워크 커리큘럼 및 체크리스트
 │   └── Day[N](MMDD)/                 # 회차별 폴더 (예: Day2(1106))
 │       └── [주제명]_[이름].md          # 개인별 정리 문서
+├── OperatingSystem/                  # 운영체제 트랙 (9회차부터 DS 자리 이어받기 제안)
+│   └── README.md                     # 운영체제 커리큘럼 및 체크리스트
+├── AI/                               # AI 트랙 (NW 이후 제안)
+│   └── README.md                     # AI 커리큘럼 및 체크리스트
 ├── Topics/                           # 전체 학습 주제 요약 및 발표 템플릿
 │   ├── README.md                     # 토픽 한눈에 보기
 │   ├── DataStructure-Curriculum.md   # 자료구조 핵심 키워드/질문 리스트

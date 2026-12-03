@@ -19,13 +19,15 @@
 | 7 | HTTP Status Code & HTTP Method (GET, POST 등) | - | - | ⬜ |
 | 8 | DNS 동작 원리 & 작동 과정 | 최묘석, 윤형섭, 최승우, 조수연 | [Day6](./Day6/) | ✅ 6회차 (11/20) |
 | 9 | 웹 브라우저에 URL을 입력하면 일어나는 일 | 최묘석, 윤형섭, 최승우, 조수연 | [Day6](./Day6/) | ✅ 6회차 (11/20) |
-| 10 | Cookie vs Session vs Web Storage (Local/Session) | - | - | ⬜ 7회차 (12월 첫째 주 예정) |
-| 11 | RESTful API 설계 원칙 및 특징 | - | - | ⬜ 8회차 (12월 첫째 주 예정) |
-| 12 | CORS (교차 출처 리소스 공유) 원리와 해결법 | - | - | ⬜ 8회차 (12월 첫째 주 예정) |
-| 13 | 로드 밸런서(Load Balancer)와 L4/L7 스위치 | - | - | ⬜ 8회차 (12월 첫째 주 예정) |
+| 10 | Cookie vs Session vs Web Storage (Local/Session) | 권혜강, 최나현, 윤형섭 | [Day7](./Day7/) | ✅ 7회차 (12/1) |
+| 11 | RESTful API 설계 원칙 및 특징 | 김영웅, 최묘석, 조수연 | [Day8](./Day8/) | 🔜 8회차 (12/4) |
+| 12 | CORS (교차 출처 리소스 공유) 원리와 해결법 | 김영웅, 최묘석, 조수연 | [Day8](./Day8/) | 🔜 8회차 (12/4) |
+| 13 | 로드 밸런서(Load Balancer)와 L4/L7 스위치 | 김영웅, 최묘석, 조수연 | [Day8](./Day8/) | 🔜 8회차 (12/4) |
 | 14 | Forward Proxy vs Reverse Proxy | - | - | ⬜ |
 
-> 🛌 11월 마지막 주(11/23 ~ 11/27)는 스터디 휴무이며, 7·8회차는 12월 첫째 주에 진행할 예정입니다.
+> 📍 8회차: **12/4 (금) 19:00 · 최묘석 집**  
+> 📝 7회차 회고: [Day7/7회차회고.md](./Day7/7회차회고.md)  
+> ⬜ 8회차 이후 남은 주제: 7번(HTTP Status Code & Method), 14번(Forward vs Reverse Proxy)
 
 ---
 
