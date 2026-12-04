@@ -106,3 +106,19 @@
 - **빈출 면접 질문**:
   - Q. 쿠키와 세션의 차이 및 각각의 장단점은?
   - Q. JWT와 세션 기반 인증의 차이점은?
+
+---
+
+### 9. REST API / CORS / Load Balancing (8회차 · 12/4)
+
+> 📌 **발표**: 김영웅, 최묘석, 조수연 (발표 자료 PR: `Network/Day8/`, 12/4 모임 시작 전까지)
+
+- **핵심 요약**:
+  - **REST**: 자원(URI) + 행위(HTTP Method) + 표현(JSON 등). URI에는 명사, 행위는 Method로 (`DELETE /users/1`, `GET /users/1/delete`는 어색함). 무상태, 일관된 인터페이스, 적절한 상태 코드.
+  - **CORS**: 브라우저의 동일 출처 정책(SOP) 때문에 다른 출처 응답을 막고, 서버가 `Access-Control-Allow-Origin` 등으로 허용해야 읽을 수 있음. 단순 요청이 아니면 `OPTIONS` Preflight를 먼저 보냄. 쿠키를 실으려면 `credentials: 'include'` + `Access-Control-Allow-Credentials: true` (이때 Origin에 `*` 불가).
+  - **Load Balancing**: L4는 IP·포트(전송 계층) 기준, L7은 URL·헤더·쿠키(응용 계층) 기준 분산. 라운드 로빈, 가중치, 최소 연결, IP 해시. 세션 방식이면 Sticky Session 또는 공유 세션 저장소 필요(7회차와 연결).
+- **빈출 면접 질문**:
+  - Q. REST API란 무엇이고, 좋은 REST 설계 원칙은?
+  - Q. CORS 에러는 누가 막나요? Preflight 요청은 언제 보내나요?
+  - Q. L4와 L7 로드밸런서의 차이는?
+
