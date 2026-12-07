@@ -2,7 +2,7 @@
 
 > **발표자**: [이름]  
 > **날짜**: 2026-00-00  
-> **카테고리**: [Network / Data Structure]  
+> **카테고리**: [Network / Data Structure / Operating System / AI]  
 > **참고 링크**: [gyoogle 기술인터뷰 - 주제명](https://github.com/gyoogle/tech-interview-for-developer)
 
 ---

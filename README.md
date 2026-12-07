@@ -89,7 +89,8 @@
 | 6회차 | 11/20 (금) 19:00 · 최묘석 집 | DS: 최단 경로 알고리즘 / MST<br>NW: DNS 동작 원리 / 브라우저에 URL 입력 시 흐름 | ✅ 완료 |
 | - | 11/23 ~ 11/27 | 🛌 스터디 휴무 (11월 마지막 주) | - |
 | 7회차 | 12/1 (화) 19:00 · 최묘석 집 | DS: Trie<br>NW: Cookie vs Session vs Web Storage | ✅ 완료 |
-| 8회차 | **12/4 (금) 19:00 · 최묘석 집** | DS: B-Tree & B+Tree (최나현, 권혜강, 윤형섭, 최승우)<br>NW: REST API / CORS / Load Balancing (김영웅, 최묘석, 조수연) | 🔜 예정 |
+| 8회차 | 12/4 (금) 19:00 · 최묘석 집 | DS: B-Tree & B+Tree<br>NW: REST API / CORS / Load Balancing | ✅ 완료 |
+| 9회차<br>(OS·AI 1회차) | **12/8 (화) 18:30 · 투썸플레이스 회의실** | OS: 운영체제의 대략적인 흐름 (전원)<br>AI: 기사 · 토픽 · 재밌는 글 · 꿀팁 각자 가져오기 | 🔜 예정 |
 
 ### ✅ 2회차 (11/6) 요약
 
@@ -541,7 +542,7 @@
 
 | 파트 | 발표자 | 자료 |
 | :---: | :---: | :--- |
-| DS | 최묘석, 최승우, 조수연, 김영웅 | [Trie 자료구조 원리 및 문자열 탐색_최묘석.md](./DataStructure/Day7/Trie%20자료구조%20원리%20및%20문자열%20탐색_최묘석.md)<br>[Trie 자료구조 원리 및 문자열 탐색_최승우.pdf](./DataStructure/Day7/Trie%20자료구조%20원리%20및%20문자열%20탐색_최승우.pdf)<br>[Trie_자료구조_조수연.pdf](./DataStructure/Day7/Trie_자료구조_조수연.pdf)<br>[[김영웅] Trie/Trie.md](./DataStructure/Day8/%5B김영웅%5D%20Trie/Trie.md) (Day8 폴더에 올라가 있음) |
+| DS | 최묘석, 최승우, 조수연, 김영웅 | [Trie 자료구조 원리 및 문자열 탐색_최묘석.md](./DataStructure/Day7/Trie%20자료구조%20원리%20및%20문자열%20탐색_최묘석.md)<br>[Trie 자료구조 원리 및 문자열 탐색_최승우.pdf](./DataStructure/Day7/Trie%20자료구조%20원리%20및%20문자열%20탐색_최승우.pdf)<br>[Trie_자료구조_조수연.pdf](./DataStructure/Day7/Trie_자료구조_조수연.pdf)<br>[[김영웅] Trie/Trie.md](./DataStructure/Day7/%5B김영웅%5D%20Trie/Trie.md) |
 | NW | 권혜강, 최나현, 윤형섭 | [Cookie_Session_WebStorage_권혜강.pdf](./Network/Day7/Cookie_Session_WebStorage_권혜강.pdf)<br>[Cookie_and_Session_나현.pdf](./Network/Day7/Cookie_and_Session_나현.pdf)<br>[Cookie_Session_WebStorage_형섭.pdf](./Network/Day7/Cookie_Session_WebStorage_형섭.pdf) |
 
 > 📝 회고 전문: [Network/Day7/7회차회고.md](./Network/Day7/7회차회고.md)
@@ -597,28 +598,86 @@
 
 </details>
 
-### 🔜 8회차 준비 사항
+### ✅ 8회차 (12/4) 요약
 
-> 📍 **8회차: 12/4 (금) 19:00 · 최묘석 집**
+<details>
+<summary>펼쳐서 보기</summary>
+
+**📂 발표 자료**
+
+| 파트 | 발표자 | 자료 |
+| :---: | :---: | :--- |
+| DS | 최나현, 권혜강, 윤형섭, 최승우 | [B-Tree-BPlusTree-최나현.pdf](./DataStructure/Day8/B-Tree-BPlusTree-최나현.pdf)<br>[B-Tree & B+Tree_권혜강.pdf](./DataStructure/Day8/B-Tree%20&%20B+Tree_권혜강.pdf)<br>[B-Tree & B+Tree_윤형섭.pdf](./DataStructure/Day8/B-Tree%20&%20B+Tree_윤형섭.pdf)<br>[B-Tree & B+Tree 구조와 인덱스 활용_최승우.pdf](./DataStructure/Day8/B-Tree%20&%20B+Tree%20구조와%20인덱스%20활용_최승우.pdf) |
+| NW | 김영웅, 최묘석, 조수연 | [[261204][김영웅] NW - REST API, CORS, Load Balancing.pdf](./Network/Day8/%5B261204%5D%5B김영웅%5D%20NW%20-%20REST%20API,%20CORS,%20Load%20Balancing.pdf)<br>[로드 밸런서와 L4&L7 스위치_최묘석](./Network/Day8/로드%20밸런서와%20L4&L7%20스위치_최묘석)<br>[8회차 발표자료-조수연.pdf](./Network/Day8/8회차%20발표자료-조수연.pdf) |
+
+> 📝 회고 전문: [Network/Day8/8회차회고.md](./Network/Day8/8회차회고.md)
+
+---
+
+#### 🗄️ DS: B-Tree & B+Tree
+
+**왜 알아야 하나**
+
+- 디스크에서는 비교 횟수가 아니라 **페이지를 몇 번 읽느냐**가 속도를 정합니다. 1,000만 건이면 이진 트리는 높이 약 24, B-Tree 계열은 3~4입니다.
+- 디스크는 어차피 페이지를 통째로 읽으니, **노드 하나 = 페이지 하나**로 맞추고 키를 꽉 채웁니다.
+
+**동작**
+
+- **삽입**: 넘치면 가운데 키를 부모로 올리고 둘로 나눕니다(Split). 트리가 위로 자라서 모든 리프의 깊이가 같습니다.
+- **삭제**: 모자라면 바로 옆 형제에게 빌리고(Borrow), 못 빌리면 합칩니다(Merge).
+
+| 구분 | B-Tree | B+Tree |
+| :---: | :--- | :--- |
+| 데이터 위치 | 모든 노드 | 리프에만 |
+| 내부 노드 | 키 + 데이터 | 길잡이 키만 → 높이가 더 낮음 |
+| 한 건 검색 | 운 좋으면 위에서 끝 | 항상 리프까지 (비용 일정) |
+| 범위 검색·정렬 | 위아래로 오르내림 | 리프 연결을 따라 옆으로 |
+
+**DB 인덱스 활용**
+
+- InnoDB는 PK 인덱스 리프에 행 전체, 세컨더리 인덱스 리프에 PK 값을 둡니다. 필요한 컬럼이 인덱스에 다 있으면 두 번째 탐색을 건너뜁니다(커버링 인덱스).
+- 복합 인덱스는 왼쪽 컬럼부터 씁니다. `LIKE '%수'`, `YEAR(created_at) = 2026`처럼 정렬 순서를 살릴 수 없는 조건은 인덱스로 범위를 좁히지 못합니다.
+- 인덱스가 많으면 쓰기가 느려집니다. `EXPLAIN`으로 실제로 타는지 확인합니다.
+
+> 💡 해시는 범위 검색이 안 되고, Red-Black은 디스크에서 느립니다. **B+Tree는 둘 다 됩니다.**
+
+---
+
+#### ⚖️ NW: REST API / CORS / Load Balancing
+
+| 주제 | 답하는 질문 | 관점 |
+| :---: | :--- | :---: |
+| REST API | 어떻게 요청하고 데이터를 주고받을까? | 설계 |
+| CORS | 다른 출처의 데이터에 접근해도 될까? | 보안 |
+| Load Balancing | 어느 서버가 요청을 처리할까? | 인프라 |
+
+- **REST API**: URI는 자원, Method는 행위입니다(`DELETE /articles/1`). HTTP는 통신 규약, REST는 설계 원칙입니다. 같은 DELETE를 두 번 보내 응답이 204, 404로 달라도 최종 상태는 같습니다(멱등성).
+- **CORS**: 출처 = 스킴 + 호스트 + 포트. **SOP는 막고, CORS는 조건부로 허용합니다.** 차단하는 주체는 서버가 아니라 브라우저입니다. `PATCH` 같은 요청은 `OPTIONS` Preflight로 먼저 묻습니다.
+- **분산 알고리즘**: Round Robin(순서), Weighted Round Robin(가중치), Least Connections(활성 연결 수), IP Hash(클라이언트 IP).
+
+| 구분 | L4 | L7 |
+| :---: | :--- | :--- |
+| 판단 기준 | IP, 포트, TCP/UDP | URL, 헤더, 쿠키 |
+| HTTP 내용 분석 | X | O |
+| 처리 비용 | 낮음 | 높음 |
+
+- **장애 대응**: 헬스 체크로 고장 난 서버를 빼고, 로드 밸런서 자체도 이중화해 단일 장애점(SPOF)을 없앱니다.
+- **세션 문제(7회차)**: Sticky Session, 공용 세션 저장소(Redis), 토큰 기반 인증으로 풉니다.
+
+</details>
+
+### 🔜 9회차 (OS·AI 1회차) 준비 사항
+
+> 📍 **9회차: 12/8 (화) 18:30 · 투썸플레이스 회의실**  
+> 🔄 DS·NW 트랙을 마치고 **OS·AI 트랙**을 시작합니다. 폴더는 트랙별로 `Day1`부터 새로 셉니다.
 
 | 구분 | 대상 | 할 일 | 마감 |
 | :---: | :---: | :--- | :---: |
-| **DS 발표** | 최나현, 권혜강, 윤형섭, 최승우 | **B-Tree & B+Tree** 정리 후 `DataStructure/Day8/` 폴더에 PR | 12/4 모임 시작 전 |
-| **NW 발표** | 김영웅, 최묘석, 조수연 | **REST API / CORS / Load Balancing** 정리 후 `Network/Day8/` 폴더에 PR | 12/4 모임 시작 전 |
-| **이슈란 작성** | 전원 | 질문 답변 채우기. 아래 [이슈란 작성 안내](#-이슈란-작성-안내) 참고 | 8회차 시작 전 |
-| **9회차 이후 논의** | 전원 | DS 트랙이 8회차로 끝나니 [OS](./OperatingSystem/)·[AI](./AI/) 트랙 진행 방식 의견 생각해 오기 | 8회차 회고 때 |
+| **OS** | 전원 | **운영체제의 대략적인 흐름** 발표 자료를 [`OperatingSystem/Day1/`](./OperatingSystem/Day1/) 폴더에 PR | 12/8 모임 시작 전 |
+| **AI** | 전원 | AI 관련 **기사 · 토픽 · 재밌는 글 · 꿀팁** 각자 가져오기 ([`AI/Day1/`](./AI/Day1/), 형식 자유) | 12/8 모임 |
 
-> 🗒️ 질문 Issue 템플릿: [Topics/expected-questions-issue-template.md](./Topics/expected-questions-issue-template.md)  
-> 🗒️ 전체 스케줄과 역할 상세: [Topics/README.md](./Topics/README.md)
-
-#### 📖 8회차 토픽 미리보기
-
-| 파트 | 주제 | 생각해볼 질문 |
-| :---: | :--- | :--- |
-| DS | B-Tree & B+Tree | DB 인덱스는 왜 Red-Black 트리가 아니라 B+Tree를 쓸까? (3회차와 연결) |
-| NW | REST API | 자원·행위·표현을 나눈다는 건 무슨 뜻일까? `GET /users/1/delete`는 왜 어색할까? |
-| NW | CORS | CORS 에러는 서버와 브라우저 중 누가 막을까? 다른 출처 요청에 쿠키를 실으려면? (7회차와 연결) |
-| NW | Load Balancing | L4와 L7 로드밸런서의 차이는? 세션 방식 서비스에 붙이면 무엇을 신경 써야 할까? (7회차와 연결) |
+> 🤖 AI는 **이론 스터디를 하지 않습니다.** 내 포트폴리오 속 AI 설명, 시사·이슈, 활용 꿀팁을 이야기합니다. ([AI/README.md](./AI/README.md))  
+> 🗒️ 전체 스케줄: [Topics/README.md](./Topics/README.md)
 
 ### 📝 이슈란 작성 안내
 
@@ -652,7 +711,8 @@
   4. **역할**: 발표자 / 청중(질문·보충) / **서기**(모임 기록, 회차별 공지에 따라 조정)
 
 ### 2. 학습 로드맵
-- **1단계**: [자료구조 (Data Structure)](./DataStructure/) & [네트워크 (Network)](./Network/) 병행 학습
+- **1단계**: [자료구조 (Data Structure)](./DataStructure/) & [네트워크 (Network)](./Network/) 병행 학습 (1~8회차, ✅ 완료)
+- **2단계**: [운영체제 (OS)](./OperatingSystem/) 학습 + [AI](./AI/) 이야기 나누기 (9회차~)
 - **참고 자료**:
   - [gyoogle 기술 면접 인터뷰 가이드](https://github.com/gyoogle/tech-interview-for-developer)
   - [Topics/ 주제 가이드 및 커리큘럼](./Topics/)
@@ -677,10 +737,12 @@ CS-Study/
 │   ├── README.md                     # 네트워크 커리큘럼 및 체크리스트
 │   └── Day[N](MMDD)/                 # 회차별 폴더 (예: Day2(1106))
 │       └── [주제명]_[이름].md          # 개인별 정리 문서
-├── OperatingSystem/                  # 운영체제 트랙 (9회차부터 DS 자리 이어받기 제안)
-│   └── README.md                     # 운영체제 커리큘럼 및 체크리스트
-├── AI/                               # AI 트랙 (NW 이후 제안)
-│   └── README.md                     # AI 커리큘럼 및 체크리스트
+├── OperatingSystem/                  # 운영체제 발표 아카이빙 (9회차부터)
+│   ├── README.md                     # 운영체제 커리큘럼 및 체크리스트
+│   └── Day[N]/                       # OS 트랙 회차별 폴더 (9회차 = Day1)
+├── AI/                               # AI 기사·이슈·꿀팁·포트폴리오 이야기 (9회차부터)
+│   ├── README.md                     # 진행 방식 및 현황
+│   └── Day[N]/                       # AI 트랙 회차별 폴더 (9회차 = Day1)
 ├── Topics/                           # 전체 학습 주제 요약 및 발표 템플릿
 │   ├── README.md                     # 토픽 한눈에 보기
 │   ├── DataStructure-Curriculum.md   # 자료구조 핵심 키워드/질문 리스트
