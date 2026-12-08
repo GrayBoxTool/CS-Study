@@ -111,7 +111,7 @@
 
 ### 9. REST API / CORS / Load Balancing (8회차 · 12/4)
 
-> 📌 **발표**: 김영웅, 최묘석, 조수연 (발표 자료 PR: `Network/Day8/`, 12/4 모임 시작 전까지)
+> 📌 **발표**: 김영웅, 최묘석, 조수연 (✅ 완료 · 자료: `Network/Day8/`)
 
 - **핵심 요약**:
   - **REST**: 자원(URI) + 행위(HTTP Method) + 표현(JSON 등). URI에는 명사, 행위는 Method로 (`DELETE /users/1`, `GET /users/1/delete`는 어색함). 무상태, 일관된 인터페이스, 적절한 상태 코드.
